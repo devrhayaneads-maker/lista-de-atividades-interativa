@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lista de atividades interativa: cadastre atividades com categoria, data e prioridade.">
+  <title>Lista de Atividades</title>
+
+  <!-- Fontes do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Folha de estilos externa -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho da página -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="cabecalho-textos">
+        <h1 class="cabecalho-titulo">Lista de atividades</h1>
+        <p class="cabecalho-texto">Cadastre o que você precisa fazer e acompanhe tudo em um só lugar.</p>
+      </div>
+
+      <!-- Folhinha com a data de hoje (preenchida pelo JavaScript) -->
+      <p class="folhinha folhinha--hoje" id="folhinha-hoje" hidden>
+        <span class="folhinha-mes" id="hoje-mes"></span>
+        <span class="folhinha-dia" id="hoje-dia"></span>
+        <span class="folhinha-rodape" id="hoje-semana"></span>
+      </p>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container conteudo">
+
+    <!-- Seção do formulário de cadastro -->
+    <section class="painel-formulario" aria-labelledby="titulo-formulario">
+      <h2 class="painel-titulo" id="titulo-formulario">Nova atividade</h2>
+      <p class="painel-texto">Preencha os quatro campos para incluir uma atividade na lista.</p>
+
+      <form id="form-atividade" class="formulario">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" placeholder="Ex.: Revisar Flexbox" maxlength="80" autocomplete="off" required>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" required>
+            <option value="" selected disabled>Selecione uma categoria</option>
+            <option value="Estudos">Estudos</option>
+            <option value="Trabalho">Trabalho</option>
+            <option value="Casa">Casa</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="data">Data</label>
+          <input type="date" id="data" name="data" required>
+        </div>
+
+        <div class="campo">
+          <label for="prioridade">Prioridade</label>
+          <select id="prioridade" name="prioridade" required>
+            <option value="" selected disabled>Selecione a prioridade</option>
+            <option value="alta">Alta</option>
+            <option value="media">Média</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+
+        <button type="submit" id="botao-adicionar" class="botao botao-principal">Adicionar atividade</button>
+
+        <!-- Avisos do formulário (erro de validação ou confirmação) -->
+        <p id="mensagem-formulario" class="mensagem" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Seção de exibição das atividades -->
+    <section class="painel-lista" aria-labelledby="titulo-lista">
+      <div class="lista-cabecalho">
+        <h2 class="painel-titulo" id="titulo-lista" tabindex="-1">Suas atividades</h2>
+        <p id="contador" class="contador" aria-live="polite">Nenhuma atividade cadastrada</p>
+      </div>
+
+      <p id="lista-vazia" class="lista-vazia">
+        Sua lista está vazia. Preencha o formulário e clique em “Adicionar atividade” para começar.
+      </p>
+
+      <!-- Os itens desta lista são criados pelo JavaScript -->
+      <ul id="lista-atividades" class="lista-atividades" role="list"></ul>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container">
+      <p>Lista de Atividades Interativa, desenvolvida por Rhayane Freitas com HTML, CSS e JavaScript.</p>
+      <p>As atividades ficam guardadas apenas enquanto a página estiver aberta.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
